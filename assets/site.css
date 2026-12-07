@@ -326,6 +326,39 @@ a:hover {
     border-color 0.15s,
     box-shadow 0.15s;
 }
+button.btn {
+  cursor: pointer;
+}
+/* The note a copy button shows after a click. It floats, so the button and its neighbours stay put. */
+[data-copy] {
+  position: relative;
+}
+[data-copy][data-note]::after {
+  content: attr(data-note);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 600 12px var(--sans);
+  white-space: nowrap;
+  color: var(--navy);
+  background: var(--brass);
+  pointer-events: none;
+}
+.cta [data-copy][data-note]::after {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .btn:hover {
   color: var(--ink);
   border-color: color-mix(in srgb, var(--ink) 40%, transparent);
@@ -1121,6 +1154,17 @@ figure.dg {
 }
 .site-foot a {
   text-decoration: none;
+}
+.site-foot .copy {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.site-foot .copy:hover {
+  color: var(--accent);
 }
 
 /* ---------- responsive ---------- */

@@ -8,7 +8,7 @@ Zvonimir Planinić's personal CV site, served by GitHub Pages from the `master` 
 
 ## How it works
 
-- A small static site generator in plain Node.js, no dependencies. The only client-side JavaScript is the light/dark switch: two inline snippets in `layout.mjs` that set `data-theme` on `<html>` and remember the choice in `localStorage`. Without a stored choice the site follows the device setting.
+- A small static site generator in plain Node.js, no dependencies. The only client-side JavaScript is the light/dark switch and the copy-email buttons, all inline snippets in `layout.mjs`. The switch sets `data-theme` on `<html>` and remembers the choice in `localStorage`; without a stored choice the site follows the device setting. Any `[data-copy]` button copies its value to the clipboard (the hero's Email button and the address in the footer); the site has no `mailto:` links.
 - `node build.mjs` regenerates `index.html`, `about.html`, `projects.html` and `projects/*.html`. The generated HTML is committed so Pages can serve it; don't hand-edit it.
 - Sources in `src/` (ES modules):
   - `content.mjs`: all CV data (`HEADLINE`, `PITCH`, `LINKS`, `JOBS`, `PROJECTS`, `CV_PROJECTS`, `SKILLS`, `EDUCATION`, `LANGUAGES`, `CV`). Most content edits go here.

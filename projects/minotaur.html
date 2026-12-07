@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=e403988b">
+<link rel="stylesheet" href="../assets/site.css?v=941df1e2">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 
 </head>
@@ -48,10 +48,11 @@
 <footer class="site-foot">
   <div class="container">
     <span>Zvonimir Planinić · Zagreb, Croatia</span>
-    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <button class="copy" type="button" data-copy="zvon.plan.hr@gmail.com" title="Copy the email address">zvon.plan.hr@gmail.com</button></span>
     <span>Projects, 2026</span>
   </div>
 </footer>
 <script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+<script>(function(){var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');document.body.appendChild(live);document.querySelectorAll('[data-copy]').forEach(function(b){var v=b.dataset.copy,t;function done(ok){b.dataset.note=ok?'Copied \u2713':v;live.textContent=ok?'Email address copied':v;clearTimeout(t);t=setTimeout(function(){delete b.dataset.note;live.textContent=''},ok?1600:8000)}b.addEventListener('click',function(){try{navigator.clipboard.writeText(v).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}})})})()</script>
 </body>
 </html>

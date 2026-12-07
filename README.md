@@ -6,7 +6,7 @@ Pages: CV, Projects (each with an architecture diagram) and About.
 
 ## How it's built
 
-A small static site generator in plain Node.js. No dependencies and no framework. The only client-side JavaScript is the light/dark switch.
+A small static site generator in plain Node.js. No dependencies and no framework. The only client-side JavaScript is the light/dark switch and the buttons that copy the email address.
 
 ```sh
 node build.mjs              # writes index.html, about.html, projects.html, projects/*.html

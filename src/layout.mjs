@@ -14,13 +14,24 @@ const CSS_VERSION = createHash('sha1')
   .digest('hex')
   .slice(0, 8);
 
-// The only JavaScript on the site: a light/dark switch. Without it the site follows the device setting.
+// The only JavaScript on the site: a light/dark switch and the buttons that copy the email address.
+// Without it the site follows the device setting and the address is still readable in the footer.
 const THEME_INIT =
   "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
 const THEME_TOGGLE =
   "(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;" +
   "b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')," +
   "n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()";
+
+// A [data-copy] button copies its value and says so in a small note beside it, so the button keeps
+// its size and nothing around it moves. If the browser refuses, the note shows the address instead,
+// so it can be copied by hand. A hidden live region tells screen readers the same.
+const COPY =
+  "(function(){var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');document.body.appendChild(live);" +
+  "document.querySelectorAll('[data-copy]').forEach(function(b){var v=b.dataset.copy,t;" +
+  "function done(ok){b.dataset.note=ok?'Copied \\u2713':v;live.textContent=ok?'Email address copied':v;clearTimeout(t);" +
+  "t=setTimeout(function(){delete b.dataset.note;live.textContent=''},ok?1600:8000)}" +
+  "b.addEventListener('click',function(){try{navigator.clipboard.writeText(v).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}})})})()";
 
 export function shell({ title, depth, tab, body, footer, path = '' }) {
   const up = depth ? '../' : '';
@@ -62,11 +73,11 @@ export function shell({ title, depth, tab, body, footer, path = '' }) {
         <div class="eyebrow">${HEADLINE}</div>
         <h1>Zvonimir Planinić</h1>
         <p class="pitch">${PITCH}</p>
-        <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Rust</li><li>Angular</li><li>React</li><li>Sui</li></ul>
+        <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Angular</li><li>React</li><li>Rust</li></ul>
         <div class="cta">
           <a class="btn solid" href="${LINKS.linkedin}">LinkedIn ↗</a>
           <a class="btn" href="${LINKS.github}">GitHub ↗</a>
-          <a class="btn" href="mailto:${LINKS.email}">Email</a>
+          <button class="btn" type="button" data-copy="${LINKS.email}" title="Copy ${LINKS.email}">Email</button>
           <a class="btn" href="${up}Zvonimir_Planinic_CV.pdf">Download CV ↓</a>
           <a class="btn" href="${up}projects.html">See projects →</a>
         </div>
@@ -91,11 +102,12 @@ ${body}
 <footer class="site-foot">
   <div class="container">
     <span>Zvonimir Planinić · Zagreb, Croatia</span>
-    <span><a href="${LINKS.linkedin}">LinkedIn</a> · <a href="${LINKS.github}">GitHub</a> · <a href="mailto:${LINKS.email}">Email</a></span>
+    <span><a href="${LINKS.linkedin}">LinkedIn</a> · <a href="${LINKS.github}">GitHub</a> · <button class="copy" type="button" data-copy="${LINKS.email}" title="Copy the email address">${LINKS.email}</button></span>
     <span>${footer}</span>
   </div>
 </footer>
-<script>${THEME_TOGGLE}</script>`;
+<script>${THEME_TOGGLE}</script>
+<script>${COPY}</script>`;
   return `<!doctype html>
 <html lang="en">
 <head>

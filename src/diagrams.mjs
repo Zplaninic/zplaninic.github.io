@@ -11,25 +11,31 @@ export function timeline() {
   const bars = [
     [0, 2008, 2011, 'B.Sc.', 'bar-edu'],
     [0, 2011, 2013, 'M.Sc.', 'bar-edu'],
-    [0, 2017, 2018, 'Bootcamp', 'bar-edu'],
-    [1, 2016, 2017, 'Sensefields', 'bar-traffic'],
+    [0, 2017, 2018, 'Bootcamp', 'bar-edu', 'before'],
+    // Courses taken now and then beside the jobs: hatched, so the bar does not read as full-time study.
+    [0, 2018, 2026, 'Courses: Codely, Master.dev', 'bar-edu occasional'],
+    [1, 2016, 2018, 'Sensefields', 'bar-traffic'],
     [2, 2018, 2020, 'Marfeel', 'bar-sw'],
     [2, 2020, 2024, 'Nailted', 'bar-sw'],
     [2, 2024, 2026, 'Kuna Labs', 'bar-now'],
   ];
-  let s = '';
+  let s =
+    '<defs><pattern id="tl-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="1.5" y1="0" x2="1.5" y2="7"/></pattern></defs>';
   for (const yr of [2008, 2011, 2014, 2017, 2020, 2023, 2026]) {
     s += `<line class="grid-line" x1="${x(yr)}" y1="22" x2="${x(yr)}" y2="150"/><text class="ax" x="${x(yr)}" y="168" text-anchor="middle">${yr}</text>`;
   }
   rows.forEach(([n, y]) => {
     s += `<text class="lane" x="0" y="${y + 15}">${n}</text>`;
   });
-  bars.forEach(([r, a, b, label, cls]) => {
+  // A label goes inside its bar when it fits, otherwise after it, or before it when the bar is marked 'before'.
+  bars.forEach(([r, a, b, label, cls, side]) => {
     const y = rows[r][1],
       w = x(b) - x(a) - 2,
-      fits = w > label.length * 6.2 + 10;
+      before = side === 'before',
+      fits = !before && w > label.length * 6.2 + 10,
+      dark = fits && !cls.startsWith('bar-edu');
     s += `<rect class="${cls}" x="${x(a) + 1}" y="${y}" width="${w}" height="22" rx="11"/>`;
-    s += `<text class="bar-label${fits && cls !== 'bar-edu' ? '' : ' out'}" x="${fits ? x(a) + 8 : x(b) + 5}" y="${y + 15}">${label}</text>`;
+    s += `<text class="bar-label${dark ? '' : ' out'}" x="${before ? x(a) - 5 : fits ? x(a) + 8 : x(b) + 5}" y="${y + 15}"${before ? ' text-anchor="end"' : ''}>${label}</text>`;
   });
   s += `<line class="pivot" x1="${x(2017)}" y1="10" x2="${x(2017)}" y2="150"/><text class="pivot-label" x="${x(2017) - 6}" y="14" text-anchor="end">switch to software, 2017</text>`;
   return figure(
@@ -37,10 +43,10 @@ export function timeline() {
       'tl',
       760,
       176,
-      'Career timeline from 2008 to 2026: traffic engineering education and work until 2017, then a bootcamp and three software roles.',
+      'Career timeline from 2008 to 2026: traffic engineering education and work until 2017, then a bootcamp and three software roles, with occasional courses on Codely and Master.dev since 2018.',
       s,
     ),
-    'Traffic engineering until 2017, software since the bootcamp that year.',
+    'Traffic engineering until 2017, software since the bootcamp that year. Occasional courses on Codely and Master.dev beside the jobs.',
   );
 }
 
@@ -50,7 +56,7 @@ export function heroStrip() {
     Y = 34;
   const segs = [
     [2008, 2013, 'Studies', 'edu', 1],
-    [2016, 2017, 'Sensefields', 'traffic', -1],
+    [2016, 2018, 'Sensefields', 'traffic', -1],
     [2017, 2018, 'Ubiqum', 'edu', 1],
     [2018, 2020, 'Marfeel', 'sw', -1],
     [2020, 2024, 'Nailted', 'sw', 1],

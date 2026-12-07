@@ -12,7 +12,7 @@ const cap = (v) => v[0].toUpperCase() + v.slice(1);
 const link = (url) => `<a href="${url}">${bare(url)}</a>`;
 
 const CSS = `
-@page { size: A4; margin: 14mm 16mm; }
+@page { size: A4; margin: 13mm 16mm; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 10.5pt/1.42 Helvetica, Arial, sans-serif; color: #111; }
 a { color: inherit; text-decoration: none; }
@@ -37,7 +37,10 @@ li { margin: 1pt 0; }
 .rows p { display: flex; justify-content: space-between; gap: 12pt; }
 `;
 
-export function atsPage({ headline, pitch, skills }, { email = LINKS.email, phone = '' } = {}) {
+export function atsPage(
+  { headline, pitch, skills, jobs = JOBS, projects = CV_PROJECTS },
+  { email = LINKS.email, phone = '' } = {},
+) {
   // Two lines, so the email never leaves the row wrapping in the middle of the links.
   const contact = [
     [
@@ -55,7 +58,9 @@ export function atsPage({ headline, pitch, skills }, { email = LINKS.email, phon
     <p class="desc">${esc(j.desc)}</p>
     <ul>${j.bullets.map(([, v]) => `<li>${esc(cap(v))}</li>`).join('')}</ul>
     <p class="stack"><b>Technologies:</b> ${esc(j.stack)}</p>${
-      j.links ? `\n    <p><b>Public repositories:</b> ${j.links.map(([, url]) => link(url)).join(', ')}</p>` : ''
+      j.links?.length
+        ? `\n    <p><b>Public ${j.links.length > 1 ? 'repositories' : 'repository'}:</b> ${j.links.map(([, url]) => link(url)).join(', ')}</p>`
+        : ''
     }
   </div>`;
 
@@ -87,9 +92,9 @@ export function atsPage({ headline, pitch, skills }, { email = LINKS.email, phon
 <h2>Skills</h2>
 ${skills.map((s) => `<p><b>${esc(s.group)}:</b> ${s.items.map(esc).join(', ')}</p>`).join('\n')}
 
-<h2>Experience</h2>${JOBS.map(job).join('')}
+<h2>Experience</h2>${jobs.map(job).join('')}
 
-<h2>Projects</h2>${CV_PROJECTS.map(project).join('')}
+<h2>Projects</h2>${projects.map(project).join('')}
 
 <h2>Education</h2>
 <div class="rows">

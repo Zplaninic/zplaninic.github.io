@@ -1,8 +1,8 @@
 // All CV content. Edit here, then run `node build.mjs`.
 export const DESC =
-  'Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.';
+  'Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.';
 
-export const HEADLINE = 'Full-Stack Engineer';
+export const HEADLINE = 'Full-Stack Engineer, back-end focus';
 // Short version for the site header. The PDF summary is longer: see CV below.
 export const PITCH =
   'Full-stack engineer with 8 years of experience. Four years on enterprise SaaS (Angular, Node.js, PostgreSQL), two on DeFi services on Sui (TypeScript, Rust).';
@@ -160,22 +160,23 @@ export const JOBS = [
     orgPlain: 'Kuna Labs (Kai Finance)',
     // Bullets shown on the site; the PDF lists all of them
     siteBullets: ['Ownership', 'Liquidations', 'Performance', 'Infrastructure'],
-    links: [
-      ['Liquidation bot example', 'https://github.com/kunalabs-io/kai-liquidation-bot-example'],
-      ['Kai TypeScript SDK', 'https://github.com/Zplaninic/kai-ts-sdk'],
-    ],
+    links: [['Liquidation bot example', 'https://github.com/kunalabs-io/kai-liquidation-bot-example']],
     when: '2024–2026',
     where: 'Remote',
     latest: true,
-    desc: 'DeFi protocol on the Sui blockchain combining yield vaults (SAVs) and leveraged concentrated-liquidity positions. Team of 2–3 engineers.',
+    desc: 'DeFi protocol on the Sui blockchain combining yield vaults (SAVs) and leveraged concentrated-liquidity positions, with about $30M in total value locked on average in 2025. Team of 3 engineers.',
     bullets: [
-      [
-        'Ownership',
-        'owned back-end architecture decisions, working directly with the founders, and was on call for the production services four days a week.',
-      ],
       [
         'Liquidations',
         'designed and built the on-chain liquidation monitoring service from scratch: it polls leveraged positions and prices on Sui, computes position health and submits liquidation transactions to the protocol’s Move smart contracts.',
+      ],
+      [
+        'Performance',
+        'cut the Postgres query behind a user’s positions in the web app from about 8 s to 50 ms (160x) with new indexes, a query rewrite and schema changes.',
+      ],
+      [
+        'Ownership',
+        'owned back-end architecture decisions, working directly with the founders, and was on call for the production services four days a week.',
       ],
       [
         'Alerts',
@@ -188,10 +189,6 @@ export const JOBS = [
       [
         'Simulation',
         'extended a Rust simulator that replays transactions against historical Sui checkpoint state, adding historical state loading, reward calculations and the interface for the CLI, and built the TypeScript CLI that uses it to backfill position metrics the chain never stored.',
-      ],
-      [
-        'Performance',
-        'cut the Postgres query behind a user’s positions in the web app from about 8 s to 50 ms (160x) with new indexes, a query rewrite and schema changes.',
       ],
       ['Tooling', 'built the internal admin interface for operating positions, vaults and liquidations.'],
       [
@@ -208,7 +205,7 @@ export const JOBS = [
     org: '<a href="https://nailted.com/">Nailted</a>',
     when: '2020–2024',
     where: 'Remote',
-    desc: 'Enterprise B2B platform for performance management and employee engagement. Team of 2–4 engineers.',
+    desc: 'Enterprise B2B platform for performance management and employee engagement, with 20,000 users. Team of 2–4 engineers.',
     bullets: [
       [
         'Product modules',
@@ -290,6 +287,7 @@ export const SKILLS = [
     items: [
       'TypeScript',
       'Node.js',
+      'Rust',
       'Fastify',
       'Express',
       'FeathersJS',
@@ -305,13 +303,13 @@ export const SKILLS = [
   },
   { group: 'Front-end', items: ['Angular', 'React', 'JavaScript', 'HTML5', 'CSS', 'React Native (Expo)'] },
   INFRA,
-  { group: 'Also used', items: ['Rust', 'Sui', MOVE, 'LLM APIs', 'Python'] },
+  { group: 'Also used', items: ['Sui', MOVE, 'LLM APIs', 'Python'] },
 ];
 
 // What the PDF CV adds to the shared content: its headline, a longer summary and the skill grouping.
 export const CV = {
   headline: HEADLINE,
   pitch:
-    'Full-stack engineer with 8 years of experience. Four years building an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then two years building the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of backend architecture decisions and on-call.',
+    'Full-stack engineer with 8 years of experience. Four years building an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then two years building the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.',
   skills: SKILLS,
 };

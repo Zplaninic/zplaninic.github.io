@@ -1065,6 +1065,15 @@ figure.dg {
 .bar-edu {
   fill: var(--rule);
 }
+.bar-edu.occasional {
+  fill: url(#tl-hatch);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.hatch {
+  stroke: var(--rule);
+  stroke-width: 3;
+}
 .bar-traffic {
   fill: var(--muted);
 }

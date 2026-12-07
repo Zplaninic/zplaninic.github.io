@@ -18,7 +18,7 @@ const out = (rel, html) => {
 out(
   'index.html',
   shell({
-    title: 'Zvonimir Planinić · Full-Stack Engineer',
+    title: 'Zvonimir Planinić · Full-Stack Engineer, back-end focus',
     depth: 0,
     tab: 'cv',
     body: cvBody,

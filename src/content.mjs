@@ -13,8 +13,8 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/zvonimirplaninic/',
   github: 'https://github.com/Zplaninic/',
   site: 'https://zplaninic.github.io/',
-  // false while the site is offline: the PDF CV then leaves the site link out. Set to true once it is live again.
-  siteLive: false,
+  // Set to false while the site is offline: the PDF CV then leaves the site link out.
+  siteLive: true,
 };
 
 export const PROJECTS = [

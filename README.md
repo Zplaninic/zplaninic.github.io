@@ -1,0 +1,35 @@
+# zplaninic.github.io
+
+Personal CV site of Zvonimir Planinić, full-stack engineer: https://zplaninic.github.io/
+
+Pages: CV, Projects (each with an architecture diagram) and About.
+
+## How it's built
+
+A small static site generator in plain Node.js. No dependencies and no framework. The only client-side JavaScript is the light/dark switch.
+
+```sh
+node build.mjs              # writes index.html, about.html, projects.html, projects/*.html
+node cv.mjs                 # writes the PDF CV and the link preview image (needs Chrome, Brave or Chromium)
+python3 -m http.server      # preview at http://localhost:8000
+```
+
+```
+build.mjs          entry point: renders every page
+cv.mjs             prints the plain PDF CV and assets/og.png with headless Chrome
+src/content.mjs    all CV data (jobs, projects, skills, education, languages)
+src/pages.mjs      page bodies
+src/layout.mjs     <head>, nav, hero, footer
+src/diagrams.mjs   inline SVG diagrams (timeline + one per project)
+src/svg.mjs        diagram helpers
+src/ats.mjs        plain single-column CV for the PDF, readable by applicant tracking systems
+src/og.mjs         link preview card
+src/print.mjs      headless Chrome helpers (PDF, screenshot)
+assets/site.css    the only stylesheet: tokens, light/dark mode, print
+```
+
+The generated HTML, `Zvonimir_Planinic_CV.pdf` and `assets/og.png` are committed so GitHub Pages can serve them directly. Edit `src/`, not the generated files.
+
+## License
+
+Code is MIT. The CV content and photo are not: use the code, but replace the content with your own. See [LICENSE](LICENSE).

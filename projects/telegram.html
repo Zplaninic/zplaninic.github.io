@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telegram risk alerts · Zvonimir Planinić</title>
+<meta name="description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:title" content="Telegram risk alerts · Zvonimir Planinić">
+<meta property="og:description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zplaninic.github.io/projects/telegram.html">
+<meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zplaninic.github.io/projects/telegram.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=e86c01fa">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="../index.html" aria-label="Home">ZP</a>
+    <a class="nav-name" href="../index.html">Zvonimir Planinić</a>
+    <nav class="tabs"><a href="../index.html">CV</a><a href="../projects.html" aria-current="page">Projects</a><a href="../about.html">About</a></nav>
+    <button class="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="container page no-hero">
+
+  <div class="view detail">
+    <div class="crumb"><a href="../projects.html">Projects</a> / Kai Finance</div>
+    <h1 class="title">Telegram risk alerts</h1>
+    <p class="lead">Telegram bot that warns users when their leveraged positions get close to the liquidation limit.</p>
+    <div class="facts"><div><b>Company</b>Kai Finance</div><div><b>Years</b>2024–2026</div><div><b>My part</b>Built end to end</div></div>
+    <section><h2>How it works</h2><figure class="dg"><div class="scroll"><svg viewBox="0 0 760 356" role="img" aria-label="Sequence: the user starts the bot, the back-end issues a nonce, the user signs it in their wallet, the back-end verifies the signature and links the Telegram chat to the wallet address, then sends risk alerts."><defs><marker id="tg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="tga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs><g class="node "><rect x="40" y="14" width="140" height="36" rx="12"/><text class="t" x="110" y="36" text-anchor="middle">User</text></g><line class="life" x1="110" y1="50" x2="110" y2="350"/><g class="node "><rect x="230" y="14" width="140" height="36" rx="12"/><text class="t" x="300" y="36" text-anchor="middle">Telegram bot</text></g><line class="life" x1="300" y1="50" x2="300" y2="350"/><g class="node hl"><rect x="420" y="14" width="140" height="36" rx="12"/><text class="t" x="490" y="36" text-anchor="middle">Back-end</text></g><line class="life" x1="490" y1="50" x2="490" y2="350"/><g class="node "><rect x="600" y="14" width="140" height="36" rx="12"/><text class="t" x="670" y="36" text-anchor="middle">Wallet</text></g><line class="life" x1="670" y1="50" x2="670" y2="350"/><polyline class="edge" points="110,88 296,88" marker-end="url(#tg)"/><text class="el" x="205" y="81" text-anchor="middle">/start</text><polyline class="edge" points="300,124 486,124" marker-end="url(#tg)"/><text class="el" x="395" y="117" text-anchor="middle">webhook</text><polyline class="edge" points="490,160 114,160" marker-end="url(#tg)"/><text class="el" x="300" y="153" text-anchor="middle">link with one-time nonce</text><polyline class="edge" points="110,196 666,196" marker-end="url(#tg)"/><text class="el" x="390" y="189" text-anchor="middle">sign nonce</text><polyline class="edge" points="670,232 494,232" marker-end="url(#tg)"/><text class="el" x="580" y="225" text-anchor="middle">signature + address</text><g class="node hl"><rect x="420" y="250" width="140" height="40" rx="12"/><text class="t" x="490" y="267" text-anchor="middle">verify signature</text><text class="s" x="490" y="284" text-anchor="middle">link chat to address</text></g><polyline class="edge hl" points="490,330 114,330" marker-end="url(#tga)"/><text class="el hl" x="300" y="323" text-anchor="middle">risk alert for linked positions</text></svg></div><figcaption>The signature proves the Telegram user owns the wallet. Alerts go only to chats linked this way.</figcaption></figure></section>
+    <section><h2>Step by step</h2><ol class="steps"><li>The user starts the bot; Telegram calls the back-end webhook.</li><li>The back-end issues a one-time nonce.</li><li>The user signs the nonce with their wallet.</li><li>The back-end verifies the signature and links the chat to the address.</li><li>The notifier sends risk alerts for that address’s positions.</li></ol></section>
+    <section><h2>Stack</h2><p>TypeScript, Node.js, PostgreSQL</p></section>
+    <nav class="pager"><span><a href="queries.html">← Positions query, 8 s to 50 ms</a></span><span><a href="simulator.html">Checkpoint simulator and backfill CLI →</a></span></nav>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="container">
+    <span>Zvonimir Planinić · Zagreb, Croatia</span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span>Projects, 2026</span>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkpoint simulator and backfill CLI · Zvonimir Planinić</title>
+<meta name="description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:title" content="Checkpoint simulator and backfill CLI · Zvonimir Planinić">
+<meta property="og:description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zplaninic.github.io/projects/simulator.html">
+<meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zplaninic.github.io/projects/simulator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=e86c01fa">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="../index.html" aria-label="Home">ZP</a>
+    <a class="nav-name" href="../index.html">Zvonimir Planinić</a>
+    <nav class="tabs"><a href="../index.html">CV</a><a href="../projects.html" aria-current="page">Projects</a><a href="../about.html">About</a></nav>
+    <button class="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="container page no-hero">
+
+  <div class="view detail">
+    <div class="crumb"><a href="../projects.html">Projects</a> / Kai Finance</div>
+    <h1 class="title">Checkpoint simulator and backfill CLI</h1>
+    <p class="lead">Replays on-chain transactions against historical Sui checkpoint state to recover metrics the chain never stored. In the simulator I added the loading of historical state, the reward calculations and the interface the CLI calls.</p>
+    <div class="facts"><div><b>Company</b>Kai Finance</div><div><b>Years</b>2024–2026</div><div><b>My part</b>Extended the simulator, built the CLI</div></div>
+    <section><h2>How it works</h2><figure class="dg"><div class="scroll"><svg viewBox="0 0 760 236" role="img" aria-label="The backfill CLI asks the Rust simulator to replay a transaction at checkpoint N; the simulator loads historical object state, returns pending and pool rewards, and the CLI writes the metrics to PostgreSQL."><defs><marker id="sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="sma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs><text class="lane" x="95" y="26" text-anchor="middle">for N in range</text><g class="node "><rect x="20" y="40" width="150" height="56" rx="12"/><text class="t" x="95" y="65" text-anchor="middle">Backfill CLI</text><text class="s" x="95" y="82" text-anchor="middle">TypeScript</text></g><g class="node hl"><rect x="300" y="40" width="160" height="56" rx="12"/><text class="t" x="380" y="65" text-anchor="middle">Rust simulator</text><text class="s" x="380" y="82" text-anchor="middle">replays transaction</text></g><g class="node "><rect x="580" y="40" width="160" height="56" rx="12"/><text class="t" x="660" y="65" text-anchor="middle">Historical state</text><text class="s" x="660" y="82" text-anchor="middle">objects at checkpoint N</text></g><g class="node "><rect x="300" y="164" width="160" height="56" rx="12"/><text class="t" x="380" y="189" text-anchor="middle">PostgreSQL</text><text class="s" x="380" y="206" text-anchor="middle">position metrics</text></g><polyline class="edge" points="170,60 296,60" marker-end="url(#sm)"/><text class="el" x="234" y="52" text-anchor="middle">checkpoint N, tx</text><polyline class="edge" points="460,68 576,68" marker-end="url(#sm)"/><text class="el" x="518" y="58" text-anchor="middle">loads objects</text><polyline class="edge hl" points="298,84 174,84" marker-end="url(#sma)"/><text class="el hl" x="236" y="104" text-anchor="middle">pending + pool rewards</text><polyline class="edge" points="95,96 95,192 296,192" marker-end="url(#sm)"/><text class="el" x="196" y="184" text-anchor="middle">writes metrics</text></svg></div><figcaption>The chain only stores current state. Replaying transactions against old checkpoints recovers metrics that were never recorded.</figcaption></figure></section>
+    <section><h2>Step by step</h2><ol class="steps"><li>Pick a checkpoint range in the TypeScript CLI.</li><li>For each checkpoint, ask the Rust simulator to replay the relevant transaction.</li><li>The simulator loads object state as it was at that checkpoint.</li><li>Store pending and pool rewards in PostgreSQL.</li></ol></section>
+    <section><h2>Stack</h2><p>Rust, TypeScript, Node.js, PostgreSQL</p></section>
+    <nav class="pager"><span><a href="telegram.html">← Telegram risk alerts</a></span><span><a href="indexer.html">Sui event indexer →</a></span></nav>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="container">
+    <span>Zvonimir Planinić · Zagreb, Croatia</span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span>Projects, 2026</span>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+</body>
+</html>

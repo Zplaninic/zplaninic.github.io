@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sui event indexer · Zvonimir Planinić</title>
+<meta name="description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:title" content="Sui event indexer · Zvonimir Planinić">
+<meta property="og:description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zplaninic.github.io/projects/indexer.html">
+<meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zplaninic.github.io/projects/indexer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=e86c01fa">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="../index.html" aria-label="Home">ZP</a>
+    <a class="nav-name" href="../index.html">Zvonimir Planinić</a>
+    <nav class="tabs"><a href="../index.html">CV</a><a href="../projects.html" aria-current="page">Projects</a><a href="../about.html">About</a></nav>
+    <button class="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="container page no-hero">
+
+  <div class="view detail">
+    <div class="crumb"><a href="../projects.html">Projects</a> / Kai Finance</div>
+    <h1 class="title">Sui event indexer</h1>
+    <p class="lead">Rust indexer that follows Sui checkpoints and stores protocol events in PostgreSQL. I added the reconstruction of past object state through GraphQL, plus fixes and performance work.</p>
+    <div class="facts"><div><b>Company</b>Kai Finance</div><div><b>Years</b>2024–2026</div><div><b>My part</b>Extended an existing indexer</div></div>
+    <section><h2>How it works</h2><figure class="dg"><div class="scroll"><svg viewBox="0 0 760 236" role="img" aria-label="The Rust indexer streams checkpoints from a Sui full node, queries Sui GraphQL for past object state, and writes events to PostgreSQL for the back-end services."><defs><marker id="ix" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="ixa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs><g class="node "><rect x="20" y="40" width="150" height="56" rx="12"/><text class="t" x="95" y="65" text-anchor="middle">Sui full node</text><text class="s" x="95" y="82" text-anchor="middle">checkpoints</text></g><g class="node hl"><rect x="300" y="40" width="160" height="56" rx="12"/><text class="t" x="380" y="65" text-anchor="middle">Rust indexer</text><text class="s" x="380" y="82" text-anchor="middle">checkpoint cursor</text></g><g class="node "><rect x="590" y="40" width="150" height="56" rx="12"/><text class="t" x="665" y="65" text-anchor="middle">PostgreSQL</text><text class="s" x="665" y="82" text-anchor="middle">events, positions</text></g><g class="node "><rect x="300" y="160" width="160" height="56" rx="12"/><text class="t" x="380" y="185" text-anchor="middle">Sui GraphQL</text><text class="s" x="380" y="202" text-anchor="middle">historical objects</text></g><g class="node "><rect x="590" y="160" width="150" height="56" rx="12"/><text class="t" x="665" y="185" text-anchor="middle">Back-end services</text><text class="s" x="665" y="202" text-anchor="middle">admin, analytics</text></g><polyline class="edge" points="170,68 296,68" marker-end="url(#ix)"/><text class="el" x="234" y="58" text-anchor="middle">streams checkpoints</text><polyline class="edge hl" points="460,68 586,68" marker-end="url(#ixa)"/><text class="el hl" x="524" y="58" text-anchor="middle">writes events</text><polyline class="edge" points="380,96 380,156" marker-end="url(#ix)"/><text class="el" x="388" y="132" text-anchor="start">state at checkpoint N</text><polyline class="edge" points="665,96 665,156" marker-end="url(#ix)"/><text class="el" x="673" y="132" text-anchor="start">SQL</text></svg></div><figcaption>The indexer is the only writer. It records the last checkpoint it processed, so a restart resumes from the cursor instead of from genesis.</figcaption></figure></section>
+    <section><h2>Step by step</h2><ol class="steps"><li>Stream checkpoints from a Sui full node.</li><li>Decode protocol events and write them to PostgreSQL.</li><li>Reconstruct past object state through GraphQL where events alone are not enough.</li><li>Save the checkpoint cursor so restarts resume in place.</li></ol></section>
+    <section><h2>Stack</h2><p>Rust, GraphQL, PostgreSQL, Docker</p></section>
+    <nav class="pager"><span><a href="simulator.html">← Checkpoint simulator and backfill CLI</a></span><span><a href="../projects.html">All projects →</a></span></nav>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="container">
+    <span>Zvonimir Planinić · Zagreb, Croatia</span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span>Projects, 2026</span>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+</body>
+</html>

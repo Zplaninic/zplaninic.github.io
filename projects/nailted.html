@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Performance management modules · Zvonimir Planinić</title>
+<meta name="description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:title" content="Performance management modules · Zvonimir Planinić">
+<meta property="og:description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zplaninic.github.io/projects/nailted.html">
+<meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zplaninic.github.io/projects/nailted.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=e86c01fa">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="../index.html" aria-label="Home">ZP</a>
+    <a class="nav-name" href="../index.html">Zvonimir Planinić</a>
+    <nav class="tabs"><a href="../index.html">CV</a><a href="../projects.html" aria-current="page">Projects</a><a href="../about.html">About</a></nav>
+    <button class="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="container page no-hero">
+
+  <div class="view detail">
+    <div class="crumb"><a href="../projects.html">Projects</a> / Nailted</div>
+    <h1 class="title">Performance management modules</h1>
+    <p class="lead">Core modules of an enterprise B2B platform for performance management and employee engagement: 360° reviews, 1:1 agendas and pulse surveys.</p>
+    <div class="facts"><div><b>Company</b>Nailted</div><div><b>Years</b>2020–2024</div><div><b>My part</b>Designed, built and owned</div></div>
+    <section><h2>How it works</h2><figure class="dg"><div class="scroll"><svg viewBox="0 0 760 250" role="img" aria-label="The Angular app calls FeathersJS services, which read and write PostgreSQL and publish jobs to RabbitMQ; workers consume the queue to send surveys, notifications and Mustache digest emails."><defs><marker id="nl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="nla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs><g class="node "><rect x="20" y="52" width="140" height="56" rx="12"/><text class="t" x="90" y="77" text-anchor="middle">Angular app</text><text class="s" x="90" y="94" text-anchor="middle">reviews, 1:1s, surveys</text></g><g class="node "><rect x="240" y="52" width="170" height="56" rx="12"/><text class="t" x="325" y="77" text-anchor="middle">FeathersJS services</text><text class="s" x="325" y="94" text-anchor="middle">microservices</text></g><g class="node "><rect x="500" y="52" width="150" height="56" rx="12"/><text class="t" x="575" y="77" text-anchor="middle">PostgreSQL</text><text class="s" x="575" y="94" text-anchor="middle">eNPS queries</text></g><g class="node hl"><rect x="240" y="178" width="170" height="56" rx="12"/><text class="t" x="325" y="203" text-anchor="middle">RabbitMQ</text><text class="s" x="325" y="220" text-anchor="middle">survey + notify queues</text></g><g class="node "><rect x="500" y="178" width="150" height="56" rx="12"/><text class="t" x="575" y="203" text-anchor="middle">Workers</text><text class="s" x="575" y="220" text-anchor="middle">Mustache emails</text></g><polyline class="edge" points="160,80 236,80" marker-end="url(#nl)"/><text class="el" x="198" y="70" text-anchor="middle">API</text><polyline class="edge" points="410,80 496,80" marker-end="url(#nl)"/><text class="el" x="453" y="70" text-anchor="middle">SQL</text><polyline class="edge hl" points="325,108 325,174" marker-end="url(#nla)"/><text class="el hl" x="333" y="146" text-anchor="start">publishes jobs</text><polyline class="edge hl" points="410,206 496,206" marker-end="url(#nla)"/><text class="el hl" x="453" y="196" text-anchor="middle">consumes</text><polyline class="edge" points="575,48 575,24 90,24 90,48" marker-end="url(#nl)"/><text class="el" x="332" y="18" text-anchor="middle">real-time eNPS dashboards</text></svg></div><figcaption>Slow work (sending a survey to a whole company, digest emails) leaves the request path through RabbitMQ, so the app stays fast.</figcaption></figure></section>
+    <section><h2>Step by step</h2><ol class="steps"><li>The Angular app calls a FeathersJS service to create a review, a 1:1 agenda or a pulse survey.</li><li>The service stores it in PostgreSQL and publishes a job to RabbitMQ.</li><li>A worker consumes the job and sends the survey, notification or digest emails.</li><li>Answers come back through the API and feed the real-time eNPS dashboards.</li><li>An LLM summarizes the open-ended answers for the customer. That feature was built with others; my part was the prompts and the context.</li></ol></section>
+    <section><h2>Stack</h2><p>TypeScript, Node.js, Angular, FeathersJS, PostgreSQL, RabbitMQ, Docker, Heroku, Mustache</p></section>
+    <nav class="pager"><span><a href="minotaur.html">← Climbing club app</a></span><span><a href="queries.html">Positions query, 8 s to 50 ms →</a></span></nav>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="container">
+    <span>Zvonimir Planinić · Zagreb, Croatia</span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span>Projects, 2026</span>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+</body>
+</html>

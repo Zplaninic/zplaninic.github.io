@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Zvonimir Planinić</title>
+<meta name="description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:title" content="Projects · Zvonimir Planinić">
+<meta property="og:description" content="Zvonimir Planinić, full-stack engineer: TypeScript, Node.js, PostgreSQL, Angular, React and Rust. Zagreb, Croatia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zplaninic.github.io/projects.html">
+<meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zplaninic.github.io/projects.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=e86c01fa">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html" aria-label="Home">ZP</a>
+    <a class="nav-name" href="index.html">Zvonimir Planinić</a>
+    <nav class="tabs"><a href="index.html">CV</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a></nav>
+    <button class="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<div class="container page no-hero">
+
+  <div class="view">
+    <header class="page-head"><h1 class="page-title">Projects</h1><p class="page-lead">Systems I built or extended, at work and on my own, each with a diagram of how the pieces fit together.</p></header>
+    <section>
+      <h2>Selected work</h2>
+      <div class="plist">
+        <a class="proj" href="projects/liquidations.html"><h3>Liquidation monitor</h3><span class="arrow">Read →</span>
+        <p>On-chain monitoring service that watches leveraged concentrated-liquidity positions.</p><span class="meta">Kai Finance · 2024–2026 · TypeScript, Node.js, Fastify, PostgreSQL, Sui, AWS, Terraform, Ansible</span></a>
+        <a class="proj" href="projects/minotaur.html"><h3>Climbing club app</h3><span class="arrow">Read →</span>
+        <p>Open-source app a climbing club uses to manage members, training groups, attendance and enrollment requests.</p><span class="meta">Personal project · 2026 · TypeScript, Node.js, Fastify, Prisma, PostgreSQL, React, Vite, Expo (React Native), Zod, Vitest, GitHub Actions, Docker</span></a>
+        <a class="proj" href="projects/nailted.html"><h3>Performance management modules</h3><span class="arrow">Read →</span>
+        <p>Core modules of an enterprise B2B platform for performance management and employee engagement: 360° reviews, 1:1 agendas and pulse surveys.</p><span class="meta">Nailted · 2020–2024 · TypeScript, Node.js, Angular, FeathersJS, PostgreSQL, RabbitMQ, Docker, Heroku, Mustache</span></a>
+        <a class="proj" href="projects/queries.html"><h3>Positions query, 8 s to 50 ms</h3><span class="arrow">Read →</span>
+        <p>The PostgreSQL query behind a user’s positions in the Kai Finance web app went from about 8 seconds to about 50 milliseconds.</p><span class="meta">Kai Finance · 2024–2026 · PostgreSQL, SQL, TypeScript, Node.js</span></a>
+        <a class="proj" href="projects/telegram.html"><h3>Telegram risk alerts</h3><span class="arrow">Read →</span>
+        <p>Telegram bot that warns users when their leveraged positions get close to the liquidation limit.</p><span class="meta">Kai Finance · 2024–2026 · TypeScript, Node.js, PostgreSQL</span></a>
+        <a class="proj" href="projects/simulator.html"><h3>Checkpoint simulator and backfill CLI</h3><span class="arrow">Read →</span>
+        <p>Replays on-chain transactions against historical Sui checkpoint state to recover metrics the chain never stored.</p><span class="meta">Kai Finance · 2024–2026 · Rust, TypeScript, Node.js, PostgreSQL</span></a>
+        <a class="proj" href="projects/indexer.html"><h3>Sui event indexer</h3><span class="arrow">Read →</span>
+        <p>Rust indexer that follows Sui checkpoints and stores protocol events in PostgreSQL.</p><span class="meta">Kai Finance · 2024–2026 · Rust, GraphQL, PostgreSQL, Docker</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+<footer class="site-foot">
+  <div class="container">
+    <span>Zvonimir Planinić · Zagreb, Croatia</span>
+    <span><a href="https://www.linkedin.com/in/zvonimirplaninic/">LinkedIn</a> · <a href="https://github.com/Zplaninic/">GitHub</a> · <a href="mailto:zvon.plan.hr@gmail.com">Email</a></span>
+    <span>Projects, 2026</span>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('.theme'),r=document.documentElement;if(!b)return;b.hidden=false;b.addEventListener('click',function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=d==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})})()</script>
+</body>
+</html>

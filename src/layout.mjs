@@ -75,8 +75,8 @@ export function shell({ title, depth, tab, body, footer, path = '' }) {
         <p class="pitch">${PITCH}</p>
         <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Angular</li><li>React</li><li>Rust</li></ul>
         <div class="cta">
-          <a class="btn solid" href="${LINKS.linkedin}">LinkedIn ↗</a>
-          <a class="btn" href="${LINKS.github}">GitHub ↗</a>
+          <a class="btn solid" href="${LINKS.github}">GitHub ↗</a>
+          <a class="btn" href="${LINKS.linkedin}">LinkedIn ↗</a>
           <button class="btn" type="button" data-copy="${LINKS.email}" title="Copy ${LINKS.email}">Email</button>
           <a class="btn" href="${up}Zvonimir_Planinic_CV.pdf">Download CV ↓</a>
           <a class="btn" href="${up}projects.html">See projects →</a>

@@ -1,0 +1,36 @@
+# Zvonimir Planinić
+
+> Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.
+
+Personal CV site. Full-stack engineer with 8 years of experience. Four years building an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then two years building the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.
+
+- Location: Zagreb, Croatia (EU citizen)
+- Email: zvon.plan.hr@gmail.com
+- LinkedIn: https://www.linkedin.com/in/zvonimirplaninic/
+- GitHub: https://github.com/Zplaninic/
+- Website: https://zplaninic.github.io/
+- CV as PDF: https://zplaninic.github.io/Zvonimir_Planinic_CV.pdf
+
+## CV
+
+- [CV in Markdown](https://zplaninic.github.io/cv.md): summary, skills, experience, education and languages
+- [CV as PDF](https://zplaninic.github.io/Zvonimir_Planinic_CV.pdf): the same CV, for download
+- [CV page](https://zplaninic.github.io/): the CV as a web page
+
+## Projects
+
+- [Liquidation monitor](https://zplaninic.github.io/projects/liquidations.html): On-chain monitoring service that watches leveraged concentrated-liquidity positions. Kai Finance, 2024–2026.
+- [Climbing club app](https://zplaninic.github.io/projects/minotaur.html): Open-source app a climbing club uses to manage members, training groups, attendance and enrollment requests. Personal project, 2026.
+- [Performance management modules](https://zplaninic.github.io/projects/nailted.html): Core modules of an enterprise B2B platform for performance management and employee engagement: 360° reviews, 1:1 agendas and pulse surveys. Nailted, 2020–2024.
+- [Positions query, 8 s to 50 ms](https://zplaninic.github.io/projects/queries.html): The PostgreSQL query behind a user’s positions in the Kai Finance web app went from about 8 seconds to about 50 milliseconds. Kai Finance, 2024–2026.
+- [Telegram risk alerts](https://zplaninic.github.io/projects/telegram.html): Telegram bot that warns users when their leveraged positions get close to the liquidation limit. Kai Finance, 2024–2026.
+- [Checkpoint simulator and backfill CLI](https://zplaninic.github.io/projects/simulator.html): Replays on-chain transactions against historical Sui checkpoint state to recover metrics the chain never stored. Kai Finance, 2024–2026.
+- [Sui event indexer](https://zplaninic.github.io/projects/indexer.html): Rust indexer that follows Sui checkpoints and stores protocol events in PostgreSQL. Kai Finance, 2024–2026.
+
+## About
+
+- [About](https://zplaninic.github.io/about.html): M.Sc. in intelligent transportation systems and two years as a traffic engineer. In software since 2018: front-end first, then full-stack.
+
+## Optional
+
+- [Everything in one file](https://zplaninic.github.io/llms-full.txt): CV, About and all project write-ups as Markdown

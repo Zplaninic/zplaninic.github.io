@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Positions query, 8 s to 50 ms · Zvonimir Planinić</title>
-<meta name="description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta name="description" content="The PostgreSQL query behind a user’s positions in the Kai Finance web app went from about 8 seconds to about 50 milliseconds. Kai Finance, 2024–2026. Diagnosed and fixed.">
 <meta property="og:title" content="Positions query, 8 s to 50 ms · Zvonimir Planinić">
-<meta property="og:description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta property="og:description" content="The PostgreSQL query behind a user’s positions in the Kai Finance web app went from about 8 seconds to about 50 milliseconds. Kai Finance, 2024–2026. Diagnosed and fixed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zplaninic.github.io/projects/queries.html">
 <meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
@@ -34,7 +34,7 @@
 </header>
 <div class="container page no-hero">
 
-  <div class="view detail">
+  <main class="view detail">
     <div class="crumb"><a href="../projects.html">Projects</a> / Kai Finance</div>
     <h1 class="title">Positions query, 8 s to 50 ms</h1>
     <p class="lead">The PostgreSQL query behind a user’s positions in the Kai Finance web app went from about 8 seconds to about 50 milliseconds.</p>
@@ -43,7 +43,7 @@
     <section><h2>Step by step</h2><ol class="steps"><li>The web app asks the API for one wallet’s positions, with their history and metrics.</li><li>The original query took about 8 seconds.</li><li>I added indexes for the lookup, rewrote the query and changed the schema it reads from.</li><li>The same request now takes about 50 milliseconds, 160 times faster.</li></ol></section>
     <section><h2>Stack</h2><p>PostgreSQL, SQL, TypeScript, Node.js</p></section>
     <nav class="pager"><span><a href="nailted.html">← Performance management modules</a></span><span><a href="telegram.html">Telegram risk alerts →</a></span></nav>
-  </div>
+  </main>
 </div>
 <footer class="site-foot">
   <div class="container">

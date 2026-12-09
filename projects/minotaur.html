@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Climbing club app · Zvonimir Planinić</title>
-<meta name="description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta name="description" content="Open-source app a climbing club uses to manage members, training groups, attendance and enrollment requests. Personal project, 2026. Sole developer.">
 <meta property="og:title" content="Climbing club app · Zvonimir Planinić">
-<meta property="og:description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta property="og:description" content="Open-source app a climbing club uses to manage members, training groups, attendance and enrollment requests. Personal project, 2026. Sole developer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zplaninic.github.io/projects/minotaur.html">
 <meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
@@ -34,7 +34,7 @@
 </header>
 <div class="container page no-hero">
 
-  <div class="view detail">
+  <main class="view detail">
     <div class="crumb"><a href="../projects.html">Projects</a> / Personal project</div>
     <h1 class="title">Climbing club app</h1>
     <p class="lead">Open-source app a climbing club uses to manage members, training groups, attendance and enrollment requests.</p>
@@ -43,7 +43,7 @@
     <section><h2>Step by step</h2><ol class="steps"><li>Trainers and admins log in to the React web app or the Expo mobile app.</li><li>Both apps call one Fastify REST API; request and response shapes are shared as Zod schemas.</li><li>The API reads and writes PostgreSQL through Prisma. Each club is its own organization and never sees another club’s data.</li><li>Enrollment form emails are parsed into requests, and each child gets a recommended training group by age and free places.</li><li>Vitest runs the back-end tests against a separate database, in GitHub Actions on every pull request.</li></ol></section>
     <section><h2>Stack</h2><p>TypeScript, Node.js, Fastify, Prisma, PostgreSQL, React, Vite, Expo (React Native), Zod, Vitest, GitHub Actions, Docker</p><div class="more"><a href="https://github.com/Zplaninic/minotaur-app">Source on GitHub ↗</a></div></section>
     <nav class="pager"><span><a href="liquidations.html">← Liquidation monitor</a></span><span><a href="nailted.html">Performance management modules →</a></span></nav>
-  </div>
+  </main>
 </div>
 <footer class="site-foot">
   <div class="container">

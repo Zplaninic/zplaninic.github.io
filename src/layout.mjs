@@ -33,12 +33,16 @@ const COPY =
   "t=setTimeout(function(){delete b.dataset.note;live.textContent=''},ok?1600:8000)}" +
   "b.addEventListener('click',function(){try{navigator.clipboard.writeText(v).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}})})})()";
 
-export function shell({ title, depth, tab, body, footer, path = '' }) {
+// `<` is escaped so no text in the data can close the script element.
+const ldScript = (data) =>
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+
+export function shell({ title, depth, tab, body, footer, path = '', desc = DESC, jsonLd }) {
   const up = depth ? '../' : '';
   const head = `<title>${esc(title)}</title>
-<meta name="description" content="${esc(DESC)}">
+<meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(DESC)}">
+<meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${LINKS.site}${path}">
 <meta property="og:image" content="${LINKS.site}assets/og.png">
@@ -46,13 +50,13 @@ export function shell({ title, depth, tab, body, footer, path = '' }) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${LINKS.site}${path}">
-<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+${tab === 'cv' ? `<link rel="alternate" type="text/markdown" href="${LINKS.site}cv.md" title="CV in Markdown">\n` : ''}<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${up}assets/site.css?v=${CSS_VERSION}">
 <script>${THEME_INIT}</script>
-`;
+${jsonLd ? ldScript(jsonLd) : ''}`;
   const cur = (t) => (tab === t ? ' aria-current="page"' : '');
   const nav = `
 <header class="nav">

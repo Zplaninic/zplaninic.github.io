@@ -279,6 +279,31 @@ export const LANGUAGES = [
   ['Spanish', 'B2'],
 ];
 
+// About page. Paragraphs and area texts are HTML: they may hold links and entities.
+export const ABOUT = {
+  lead: 'M.Sc. in intelligent transportation systems and two years as a traffic engineer. In software since 2018: front-end first, then full-stack.',
+  background: [
+    "I studied traffic sciences at the University of Zagreb and finished a master's in intelligent transportation systems in 2013. My first engineering job was at Sensefields in Barcelona, analyzing data from wireless magnetic sensors and simulating real and predicted traffic in Python, Vissim and SUMO.",
+    'In 2017 I joined the full-stack bootcamp at Ubiqum Code Academy, then spent two years on front-end integrations at Marfeel, also in Barcelona.',
+    'Since 2020 I have worked remotely as a full-stack developer: four years at Nailted on performance-management modules, RabbitMQ pipelines and eNPS dashboards, then two years at Kuna Labs on Kai Finance, a DeFi protocol on Sui, on the liquidation service, the event indexer and the transaction simulator in TypeScript and Rust.',
+    'In 2026 I built the app my climbing club uses for members, training groups and enrollment. It is <a href="projects/minotaur.html">described here</a>.',
+  ],
+  areas: [
+    ['Full-stack delivery', 'Features built end to end: Angular and React front-ends, Node.js APIs, PostgreSQL.'],
+    ['Data pipelines', 'Event indexing, RabbitMQ queues and historical backfills.'],
+    ['Databases', 'PostgreSQL schema design and query optimization: one query went from 8&nbsp;s to 50&nbsp;ms.'],
+    ['Reliability', 'On-call, monitoring and alerting for services that handle real funds.'],
+    ['AI features', 'Prompt and context design for LLM analysis of employee feedback.'],
+    ['Blockchain', 'DeFi on Sui: liquidation service, Rust event indexer, transaction simulation.'],
+  ],
+  outside: [
+    ['Rock climbing', 'Indoor and outdoor.'],
+    ['Hiking', 'In the mountains.'],
+  ],
+};
+export const PROJECTS_LEAD =
+  'Systems I built or extended, at work and on my own, each with a diagram of how the pieces fit together.';
+
 // Grouping used by the site and by the PDF.
 export const SKILLS = [
   {

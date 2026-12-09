@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liquidation monitor · Zvonimir Planinić</title>
-<meta name="description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta name="description" content="On-chain monitoring service that watches leveraged concentrated-liquidity positions. Kai Finance, 2024–2026. Designed and built from scratch.">
 <meta property="og:title" content="Liquidation monitor · Zvonimir Planinić">
-<meta property="og:description" content="Zvonimir Planinić, full-stack engineer with a back-end focus: TypeScript, Node.js, PostgreSQL, Rust, Angular and React. Zagreb, Croatia.">
+<meta property="og:description" content="On-chain monitoring service that watches leveraged concentrated-liquidity positions. Kai Finance, 2024–2026. Designed and built from scratch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zplaninic.github.io/projects/liquidations.html">
 <meta property="og:image" content="https://zplaninic.github.io/assets/og.png">
@@ -34,7 +34,7 @@
 </header>
 <div class="container page no-hero">
 
-  <div class="view detail">
+  <main class="view detail">
     <div class="crumb"><a href="../projects.html">Projects</a> / Kai Finance</div>
     <h1 class="title">Liquidation monitor</h1>
     <p class="lead">On-chain monitoring service that watches leveraged concentrated-liquidity positions.</p>
@@ -43,7 +43,7 @@
     <section><h2>Step by step</h2><ol class="steps"><li>Poll positions and prices from Sui.</li><li>Compute each position’s health.</li><li>Submit a liquidation transaction when a position falls below the limit.</li><li>Warn the owner through Telegram when a position gets close to the limit.</li><li>Operate vaults and positions from the internal admin interface.</li></ol></section>
     <section><h2>Stack</h2><p>TypeScript, Node.js, Fastify, PostgreSQL, Sui, AWS, Terraform, Ansible</p><div class="more"><a href="https://github.com/kunalabs-io/kai-liquidation-bot-example">Public example of the bot ↗</a></div></section>
     <nav class="pager"><span></span><span><a href="minotaur.html">Climbing club app →</a></span></nav>
-  </div>
+  </main>
 </div>
 <footer class="site-foot">
   <div class="container">

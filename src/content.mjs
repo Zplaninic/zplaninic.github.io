@@ -5,7 +5,7 @@ export const DESC =
 export const HEADLINE = 'Full-Stack Engineer, back-end focus';
 // Short version for the site header. The PDF summary is longer: see CV below.
 export const PITCH =
-  'Full-stack engineer with 8 years of experience. Four years on enterprise SaaS (Angular, Node.js, PostgreSQL), two on DeFi services on Sui (TypeScript, Rust).';
+  'Full-stack engineer with 8 years of experience, building an enterprise SaaS product (Angular, Node.js, PostgreSQL) and the services behind a DeFi protocol on Sui (TypeScript, Rust).';
 export const LINKS = {
   location: 'Zagreb, Croatia',
   workPermit: 'EU citizen',
@@ -335,6 +335,6 @@ export const SKILLS = [
 export const CV = {
   headline: HEADLINE,
   pitch:
-    'Full-stack engineer with 8 years of experience. Four years building an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then two years building the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.',
+    'Full-stack engineer with 8 years of experience. Built an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.',
   skills: SKILLS,
 };

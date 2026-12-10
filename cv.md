@@ -11,7 +11,7 @@
 
 ## Summary
 
-Full-stack engineer with 8 years of experience. Four years building an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then two years building the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.
+Full-stack engineer with 8 years of experience. Built an enterprise SaaS product through both layers (Angular, Node.js, PostgreSQL), then the services behind a DeFi protocol on Sui in TypeScript and Rust. Worked in startup teams of 2 to 4 engineers, directly with the founders, with ownership of back-end architecture decisions and on-call.
 
 ## Skills
 
